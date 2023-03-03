@@ -39,3 +39,24 @@
          1. encrypt data
       3. saved event
          1. decrypt data
+
+### Blind index planning
+
+to achieve searching on encrypted fields, we use a strategy called blind indexing. its idea is to store a hash value of the plaintext in a separate column and would it will be used for searching.
+
+- Plan A: Create a polymorphism table for storing all blind indexes
+  - Pros
+    - developer wouldn’t need to create migration to add blind index column for every table
+    - package wouldn’t need to handle customization（ex. blind index column name）
+  - Cons
+    - encryption on multiple tables would create a huge amount of data in the blind index table, and that might cause potential performance issue
+    - **developer should need make sure the updating operation across the model table and index table is at the same transaction to avoid race condition**
+- Plan B: Create an additional column on the original table for storing the blind index
+  - Pros
+    - implementation is simpler for unique index
+    - searching and updating on the same table/B-tree would make performance better
+    - can make sure an updating operation of raw value and hash value is consistent & atomic
+  - Cons
+    - need to create many additional columns for each searchable column. (email\_bidx, phone\_bidx, address_bidx, etc...)
+
+we choose to use **Plan B** because we should highly consider performance issues when developing this package.
