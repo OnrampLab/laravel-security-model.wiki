@@ -21,24 +21,26 @@
 ### Responsibility
 
 1. Key Provider
-   1. encrypt/decrypt data
-   2. encapsulate detail of integrating external key management service
+   1. manage master key
+   2. encrypt/decrypt data key
+   3. encapsulate detail of integrating external key management service
 2. Key Manager
    1. retrieve available encryption key
-      1. encrypt/decrypt encryption key through key provider
-3. Model Trait
-   1. retrieve encryption key thought key manager to encrypt/decrypt model data
+   2. encrypt/decrypt encryption key
+3. Encrypter
+   1. encapsulate detail of underlying data encryption
+4. Model Trait
+   1. encrypt/decrypt model data
    2. update model blind index
    3. define relationship with encryption key
    4. register model observer
-4. Model Observer
-   1. listen model event
+5. Model Observer
+   1. listen on model event
       1. retrieved event
          1. encrypt data
-      2. saving event
+      2. saved event
          1. encrypt data
-      3. saved event
-         1. decrypt data
+         2. decrypt data
 
 ### Blind index planning
 
